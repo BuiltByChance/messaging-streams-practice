@@ -1,6 +1,8 @@
 # 让程序一直等请求，看懂进程、端口、日志与容器
 
-[← 上一篇](sql.md)　·　[基础目录](README.md)　·　[下一篇 →](config.md)
+[← 上一篇](sql.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](config.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-process)
 
 一个网站可以先缩小成很普通的一件事。一个程序在自己的电脑上等着，另一个程序来要一份文件。让它们确实交谈一次，后面看到进程、端口、服务器和日志就都能在这次实验里找到。
 
@@ -83,8 +85,8 @@ index.html 是磁盘文件。刚才服务器停止后，编辑器仍能重新打
 
 </details>
 
-[Python 文件服务](https://docs.python.org/3/library/http.server.html)　·　[PowerShell 监听记录](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection)　·　[进程查询](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process)　·　[Linux ss 的参数](https://man7.org/linux/man-pages/man8/ss.8.html)　·　[Docker 端口发布](https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/)　·　[容器数据存储](https://docs.docker.com/engine/storage/)
+[Python 文件服务](https://docs.python.org/3/library/http.server.html)　·　[PowerShell 监听记录](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection)　·　[进程查询](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process)　·　[Linux ss 的参数](https://man7.org/linux/man-pages/man8/ss.8.html)　·　[Docker 端口发布](https://docs.docker.com/engine/network/port-publishing/)　·　[容器数据存储](https://docs.docker.com/engine/storage/)
 
 ---
 
-[← 上一篇](sql.md)　·　[基础目录](README.md)　·　[下一篇 →](config.md)
+[先猜结果，再一步步核对](../walk.md#walk-process)　·　[← 上一篇](sql.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](config.md)

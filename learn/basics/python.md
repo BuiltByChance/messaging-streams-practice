@@ -1,6 +1,8 @@
 # Python 从第一行 print 到筛选一本书
 
-[← 上一篇](network.md)　·　[基础目录](README.md)　·　[下一篇 →](python-call.md)
+[← 上一篇](network.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](python-call.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-py)
 
 Python 程序是一份按 Python 语法写的文本。我们让解释器读这份文本，按照里面的步骤算出一本书值多少钱，再算出整份待读书单的总价。只需 Python 3，无需安装其他库。
 
@@ -91,4 +93,4 @@ print(short)
 
 ---
 
-[← 上一篇](network.md)　·　[基础目录](README.md)　·　[下一篇 →](python-call.md)
+[先猜结果，再一步步核对](../walk.md#walk-py)　·　[← 上一篇](network.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](python-call.md)

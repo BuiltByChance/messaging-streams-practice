@@ -1,6 +1,8 @@
 # 一行 Python 调用为什么能接住三个值
 
-[← 上一篇](python.md)　·　[基础目录](README.md)　·　[下一篇 →](python-env.md)
+[← 上一篇](python.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](python-env.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-unpack)
 
 在接口练习中你会遇到 `_, h, book = request("GET", path)`。先把网络完全拿掉。在一个新文件 `practice_call.py` 写下一个返回相同形状数据的函数，运行 `python practice_call.py`。
 
@@ -96,4 +98,4 @@ isinstance 检查是不是某种类型，dict 指字典。raise 主动报告异�
 
 ---
 
-[← 上一篇](python.md)　·　[基础目录](README.md)　·　[下一篇 →](python-env.md)
+[先猜结果，再一步步核对](../walk.md#walk-unpack)　·　[← 上一篇](python.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](python-env.md)

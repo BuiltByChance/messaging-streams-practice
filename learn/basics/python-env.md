@@ -1,6 +1,8 @@
 # Python 的类、对象、with 和虚拟环境怎样连起来
 
-[← 上一篇](python-call.md)　·　[基础目录](README.md)　·　[下一篇 →](sql.md)
+[← 上一篇](python-call.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](sql.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-objects)
 
 看到 `conn = http.client.HTTPConnection(...)`，很难猜它和普通的加法函数有什么区别。先自己造两个互不干扰的计数器，再回过头看 HTTP 连接。下面第一个实验只需要已安装的 Python 3。
 
@@ -90,4 +92,4 @@ python -m venv .venv
 
 ---
 
-[← 上一篇](python-call.md)　·　[基础目录](README.md)　·　[下一篇 →](sql.md)
+[先猜结果，再一步步核对](../walk.md#walk-objects)　·　[← 上一篇](python-call.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](sql.md)

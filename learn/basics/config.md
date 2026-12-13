@@ -1,6 +1,8 @@
 # 读懂 JSON、YAML、TOML 和环境变量
 
-[← 上一篇](ops.md)　·　[基础目录](README.md)　·　[下一篇 →](java.md)
+[← 上一篇](ops.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](java.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-conf)
 
 下载项目看到一份配置文件，先找三个东西。**哪个程序会读它，打开哪一个键，那个值是什么类型。** 一个文件即使语法完全正确，放错目录、拼错键名、在程序启动之后才去改，也可能不起作用。
 
@@ -129,4 +131,4 @@ DEMO_PORT=8400 python3 port.py
 
 ---
 
-[← 上一篇](ops.md)　·　[基础目录](README.md)　·　[下一篇 →](java.md)
+[先猜结果，再一步步核对](../walk.md#walk-conf)　·　[← 上一篇](ops.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](java.md)

@@ -1,6 +1,8 @@
 # Java 的第一份文件，从输出一个数字到拥有两份不同的库存
 
-[← 上一篇](config.md)　·　[基础目录](README.md)　·　[下一篇 →](java-values.md)
+[← 上一篇](config.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](java-values.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-plus)
 
 从空目录开始。安装 JDK 17，它包括编译和运行 Java 程序需要的工具。在终端运行 `javac -version` 和 `java -version`。前者用来编译，后者用来运行。都能显示 17 再继续。找不到 javac 时，检查是否安装的是含开发工具的 JDK，以及当前终端的 PATH 能否找到它。
 
@@ -96,4 +98,4 @@ public class Shelf {
 
 ---
 
-[← 上一篇](config.md)　·　[基础目录](README.md)　·　[下一篇 →](java-values.md)
+[先猜结果，再一步步核对](../walk.md#walk-plus)　·　[← 上一篇](config.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](java-values.md)

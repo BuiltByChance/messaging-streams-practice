@@ -1,6 +1,8 @@
 # 没学过网络也能看懂一次请求
 
-[← 上一篇](terminal.md)　·　[基础目录](README.md)　·　[下一篇 →](python.md)
+[← 上一篇](terminal.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](python.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-net)
 
 你在浏览器输入一个地址，屏幕上出现两本书。先别管这两本书来自哪张数据库表。把这个过程拆成「谁在说话」「发给谁」「说了什么」「收到什么」四步，后面看到 HTTP、接口、端口、JSON 就知道分别指哪一部分。
 
@@ -74,4 +76,4 @@ Content-Type: application/json
 
 ---
 
-[← 上一篇](terminal.md)　·　[基础目录](README.md)　·　[下一篇 →](python.md)
+[先猜结果，再一步步核对](../walk.md#walk-net)　·　[← 上一篇](terminal.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](python.md)

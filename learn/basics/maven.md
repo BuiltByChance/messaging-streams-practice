@@ -1,6 +1,8 @@
 # 从一个 .java 文件到 Maven 项目，第三方代码从哪里来
 
-[← 上一篇](java-values.md)　·　[基础目录](README.md)　·　[去本专题的逐篇讲解](../README.md)
+[← 上一篇](java-values.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[去本专题的逐篇讲解](../README.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-cp)
 
 只写整数减法时，JDK 自带的类已经够用。用到 JUnit、Spring 或数据库驱动时，编译器还需要找到这些库。一个完整项目要说明要用哪个版本、哪些库只供测试、哪些文件需要编译、怎样把结果装成文件。Maven 是能根据项目说明完成这些任务的构建工具。
 
@@ -84,4 +86,4 @@ JDK 自带 java.lang 中的基础类，可以直接用于 Welcome。第三方 Sp
 
 ---
 
-[← 上一篇](java-values.md)　·　[基础目录](README.md)　·　[去本专题的逐篇讲解](../README.md)
+[先猜结果，再一步步核对](../walk.md#walk-cp)　·　[← 上一篇](java-values.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[去本专题的逐篇讲解](../README.md)

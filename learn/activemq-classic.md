@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/03-activemq/README.md)　·　[独立练习](../practice/03-activemq/README.md#try-d0505)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Java 从文件、类、方法到对象](basics/java.md)　·　[Java 集合、泛型、异常与接口](basics/java-values.md)　·　[包名、类路径、JAR 和 Maven](basics/maven.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Java 从文件、类、方法到对象](basics/java.md)　·　[Java 集合、泛型、异常与接口](basics/java-values.md)　·　[包名、类路径、JAR 和 Maven](basics/maven.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
 
 **需要时回看**　[消息队列](message-queue.md)
 
@@ -77,7 +77,7 @@ finally 里停止内嵌代理。代理的消息 ID 识别本次消息，业务�
 
 </details>
 
-[ActiveMQ Classic 发行包](https://activemq.apache.org/components/classic/download/)　·　[消息重投](https://activemq.apache.org/components/classic/documentation/message-redelivery-and-dlq-handling)　·　[Jakarta Messaging Session](https://jakarta.ee/specifications/messaging/3.1/apidocs/jakarta.messaging/jakarta/jms/session)
+[ActiveMQ Classic 发行包](https://activemq.apache.org/components/classic/download/)　·　[消息重投](https://activemq.apache.org/components/classic/documentation/message-redelivery-and-dlq-handling)　·　[Jakarta Messaging Session](https://jakarta.ee/specifications/messaging/3.1/apidocs/jakarta.messaging/jakarta/jms/Session.html)
 
 ---
 

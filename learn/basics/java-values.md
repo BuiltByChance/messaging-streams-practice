@@ -1,6 +1,8 @@
 # 读懂 Java 的尖括号、集合、空值、异常与箭头
 
-[← 上一篇](java.md)　·　[基础目录](README.md)　·　[下一篇 →](maven.md)
+[← 上一篇](java.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](maven.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-null)
 
 第一节已经见过类、对象和方法。现在要把许多书放在一起，查一本可能不存在的书，还要让同一个类能换用两种不同的查找办法。以下三个例子都在普通空目录里运行，不需要安装 Spring。
 
@@ -111,4 +113,4 @@ interface 定义一组约定。Stock 要求提供 left，输入一个 int 书号
 
 ---
 
-[← 上一篇](java.md)　·　[基础目录](README.md)　·　[下一篇 →](maven.md)
+[先猜结果，再一步步核对](../walk.md#walk-null)　·　[← 上一篇](java.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](maven.md)

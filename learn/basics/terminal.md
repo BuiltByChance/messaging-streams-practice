@@ -1,6 +1,8 @@
 # 终端在哪里打开，命令中的空格、路径和参数怎样读
 
-[← 上一篇](files.md)　·　[基础目录](README.md)　·　[下一篇 →](network.md)
+[← 上一篇](files.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](network.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-folder)
 
 教程里写「在这一章的目录运行 python server.py」。它包含三个动作，先找到文件夹，再打开能接收命令的窗口，最后让一个程序读取另一个文件。现在逐个做一遍。
 
@@ -76,4 +78,4 @@ Set-Location -LiteralPath ".."
 
 ---
 
-[← 上一篇](files.md)　·　[基础目录](README.md)　·　[下一篇 →](network.md)
+[先猜结果，再一步步核对](../walk.md#walk-folder)　·　[← 上一篇](files.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](network.md)

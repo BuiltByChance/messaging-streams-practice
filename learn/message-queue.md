@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/01-rabbitmq/README.md)　·　[独立练习](../practice/01-rabbitmq/README.md#try-d0501)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Python 变量、缩进、列表、字典和循环](basics/python.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)　·　[类、对象、虚拟环境和依赖安装](basics/python-env.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Python 变量、缩进、列表、字典和循环](basics/python.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)　·　[类、对象、虚拟环境和依赖安装](basics/python-env.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
 
 顾客付款成功，收银台接下来要开票、记账、更新销量。假如收银台必须逐一等到所有后台工作完成，记账程序暂停一分钟，柜台也要停一分钟。一种做法是把「订单 17 已支付 2300 分」整理成一条消息，交给中间的服务暂时保管，记账程序有能力时再来处理。
 
