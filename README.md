@@ -4,9 +4,9 @@
 
 01、02 用 Python 3.12 作为客户端，Kafka 服务另需 Java 21。03 使用 JDK 21，04 使用 JDK 17。每章可以独立运行，使用隔离的空实例。请在拿到发行包和依赖后再隔离实验网络。不要照搬单节点练习参数到真实业务。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/messaging-streams-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/messaging-streams-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/messaging-streams-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/messaging-streams-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
-**4 章 · 6 个条目 · 6 道分项练习与对应解法 · 1 项综合验收**
+**4 章 · 6 个条目 · 6 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
 
 ## 第一次动手
 
@@ -15,6 +15,12 @@
 按本章说明设置 ACTIVEMQ_HOME，再用本章类路径命令运行 Redeliver.java。
 
 **通过条件**　第二次接收仍是同一条消息，提交后队列为空。
+
+## 改错挑战
+
+**[入账完成后确认丢失，重投会不会再加一笔](practice/challenge/README.md)**　把事件去重和业务更新放入同一事务，在提交前后分别制造失败并验证恢复结果。
+
+在 `practice/challenge` 中先运行检查，观察失败再改代码。初始版本故意保留问题。Python 3.13。已验证初始实现触发失败，参考实现通过同一套 4 项检查。
 
 ## 从可靠发送、确认与重投走到按键分区和回放
 
