@@ -1,6 +1,6 @@
 # 03　ActiveMQ Classic 让同一条 JMS 消息经历回滚与确认
 
-[← 上一章](../02-kafka/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-rocketmq/README.md)
+[← 上一章](../02-kafka/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-rocketmq/README.md)
 
 **验收目标**　会从连接工厂创建事务会话，区分发送提交、消费回滚与消费提交，并读懂有限重投策略。
 
@@ -14,6 +14,8 @@
 </details>
 
 <a id="learn-d0505"></a>
+
+**先读懂这一步**　[Apache ActiveMQ](../../learn/activemq-classic.md)
 
 <details>
 <summary>先修回顾与原始资料 · Apache ActiveMQ</summary>
@@ -138,4 +140,4 @@ ActiveMQ 的事务会话连续接收两条消息后回滚。第二次交付如�
 
 ---
 
-[← 上一章](../02-kafka/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-rocketmq/README.md)
+[← 上一章](../02-kafka/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-rocketmq/README.md)

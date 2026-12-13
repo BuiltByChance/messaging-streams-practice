@@ -1,6 +1,6 @@
 # 消息队列与事件流 · 自测
 
-[回到专题首页](../README.md)　·　[按词找练习](index.md)
+[从头学](../learn/README.md)　·　[基础语法](../learn/basics/README.md)　·　[回到专题首页](../README.md)　·　[按词找练习](index.md)
 
 先回答，再展开核对。能解释原理后，回到对应小节，改动一个输入或条件，预测并检查结果。
 
@@ -15,7 +15,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[消息队列（Message Queue）](01-rabbitmq/README.md#learn-d0501)**　生产者把任务交给队列，消费者按处理能力领取任务。多个消费者竞争同一队列时，一次投递通常由其中一个处理，从而让任务并行执行。
+**[消息队列（Message Queue）](../learn/message-queue.md)**　生产者把任务交给队列，消费者按处理能力领取任务。多个消费者竞争同一队列时，一次投递通常由其中一个处理，从而让任务并行执行。
 
 两台图片处理进程共享一条缩略图队列。处理者在写完文件后才确认消息，若写完就宕机，任务可能被另一台再次领取。
 
@@ -30,7 +30,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[RabbitMQ](01-rabbitmq/README.md#learn-d0503)**　RabbitMQ 将发布方确认与消费方确认分开。前者报告代理对发布的处理，后者告诉代理一条投递已由消费者处理，可以结束跟踪。
+**[RabbitMQ](../learn/rabbitmq.md)**　RabbitMQ 将发布方确认与消费方确认分开。前者报告代理对发布的处理，后者告诉代理一条投递已由消费者处理，可以结束跟踪。
 
 订单服务收到发布确认时，开票进程可能还未启动。只有消费方成功写入发票后再发送手动确认，才把处理进度与该次投递对应起来。
 
@@ -49,7 +49,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[事件流（Event Streaming）](02-kafka/README.md#learn-d0502)**　事件记录已经发生的事实。以 Kafka 为例，事件按主题分区追加保存，读者可以各自维护读取位置，并在保留范围内重读。
+**[事件流（Event Streaming）](../learn/event-stream.md)**　事件记录已经发生的事实。以 Kafka 为例，事件按主题分区追加保存，读者可以各自维护读取位置，并在保留范围内重读。
 
 库存服务实时读取订单事件，分析程序次日从更早的位置重算报表。前者完成读取后，后者仍能访问保留的记录。
 
@@ -64,7 +64,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Apache Kafka](02-kafka/README.md#learn-d0504)**　Kafka 将主题划成多个分区，分区内记录有顺序和偏移量。普通消费者组把分区分配给组内成员，各组可以单独提交读取进度。
+**[Apache Kafka](../learn/kafka.md)**　Kafka 将主题划成多个分区，分区内记录有顺序和偏移量。普通消费者组把分区分配给组内成员，各组可以单独提交读取进度。
 
 一个主题有 3 个分区，同一普通消费者组内有 4 个进程仅订阅该主题。在分配稳定后，至少 1 个进程分不到分区。
 
@@ -83,7 +83,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Apache ActiveMQ（Classic）](03-activemq/README.md#learn-d0505)**　ActiveMQ Classic 在 JMS 模型下提供队列和主题。队列把任务分配给竞争的消费者，主题让相互独立的订阅者各自收到感兴趣的消息。
+**[Apache ActiveMQ（Classic）](../learn/activemq-classic.md)**　ActiveMQ Classic 在 JMS 模型下提供队列和主题。队列把任务分配给竞争的消费者，主题让相互独立的订阅者各自收到感兴趣的消息。
 
 两台打印机共同处理一个队列，可分担面单任务。若审计和通知服务都要订单消息，可分别订阅同一主题。
 
@@ -102,7 +102,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Apache RocketMQ](04-rocketmq/README.md#learn-d0506)**　RocketMQ 的顺序消息通过消息组划定先进先出的范围。生产端要保证同一生产者按顺序发送，消费端也要按序处理，才能保留业务顺序。
+**[Apache RocketMQ](../learn/rocketmq.md)**　RocketMQ 的顺序消息通过消息组划定先进先出的范围。生产端要保证同一生产者按顺序发送，消费端也要按序处理，才能保留业务顺序。
 
 以订单编号作为消息组，同一生产者依次发送创建、付款、发货。订单 A 和订单 B 可并行，各自保持处理顺序。
 

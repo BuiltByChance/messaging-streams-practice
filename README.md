@@ -1,5 +1,9 @@
 # 消息队列与事件流实战笔记
 
+订单创建一次，通知为什么可能到两次？先按发送、保存、接收、确认画出步骤，再看不同中间件的保证。
+
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　消息队列，先让收银台把一件待办交给记账员](learn/message-queue.md)　·　[全部 6 篇讲解](learn/README.md)
+
 用一条订单付款事件检查四种消息系统的行为。想掌握确认与重复处理，先做 01。想学习进度与回放，接着做 02。需要 Java 本地消息事务或按业务类型订阅，分别做 03 和 04。
 
 01、02 用 Python 3.12 作为客户端，Kafka 服务另需 Java 21。03 使用 JDK 21，04 使用 JDK 17。每章可以独立运行，使用隔离的空实例。请在拿到发行包和依赖后再隔离实验网络。不要照搬单节点练习参数到真实业务。
@@ -7,6 +11,26 @@
 [下载源码与笔记 ZIP](https://github.com/BuiltByChance/messaging-streams-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/messaging-streams-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
 **4 章 · 6 个条目 · 6 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
+
+## 按技术从头看
+
+先看讲解中的例子，合上答案自己改一个条件，再到配套实作对照源码。
+
+**01　RabbitMQ 在记账之后、确认之前断开**
+
+[消息队列](learn/message-queue.md)　·　[RabbitMQ](learn/rabbitmq.md)
+
+**02　Kafka 按订单键分区，提交到哪里就从哪里接着读**
+
+[事件流](learn/event-stream.md)　·　[Apache Kafka](learn/kafka.md)
+
+**03　ActiveMQ Classic 让同一条 JMS 消息经历回滚与确认**
+
+[Apache ActiveMQ](learn/activemq-classic.md)
+
+**04　RocketMQ 让记账组只收到 Paid 标签**
+
+[Apache RocketMQ](learn/rocketmq.md)
 
 ## 第一次动手
 

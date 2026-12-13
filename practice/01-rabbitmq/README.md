@@ -1,6 +1,6 @@
 # 01　RabbitMQ 在记账之后、确认之前断开
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-kafka/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-kafka/README.md)
 
 **验收目标**　能画出一次投递的两次确认，亲手复现重复消息，并把去重与写账放进同一事务。
 
@@ -16,6 +16,8 @@
 </details>
 
 <a id="learn-d0501"></a><a id="learn-d0503"></a>
+
+**先读懂这一步**　[消息队列](../../learn/message-queue.md)　·　[RabbitMQ](../../learn/rabbitmq.md)
 
 <details>
 <summary>先修回顾与原始资料 · 消息队列 / RabbitMQ</summary>
@@ -181,4 +183,4 @@ finally:
 
 ---
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-kafka/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-kafka/README.md)

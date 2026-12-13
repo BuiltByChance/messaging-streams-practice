@@ -1,6 +1,6 @@
 # 04　RocketMQ 让记账组只收到 Paid 标签
 
-[← 上一章](../03-activemq/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)
+[← 上一章](../03-activemq/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)
 
 **验收目标**　能把 Topic、Tag、Key 和消费组分开设计，定位路由与订阅错误，判断「发送成功」的范围。
 
@@ -15,6 +15,8 @@
 </details>
 
 <a id="learn-d0506"></a>
+
+**先读懂这一步**　[Apache RocketMQ](../../learn/rocketmq.md)
 
 <details>
 <summary>先修回顾与原始资料 · Apache RocketMQ</summary>
@@ -168,4 +170,4 @@ class Tagged {
 
 ---
 
-[← 上一章](../03-activemq/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)
+[← 上一章](../03-activemq/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)

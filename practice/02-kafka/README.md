@@ -1,6 +1,6 @@
 # 02　Kafka 按订单键分区，提交到哪里就从哪里接着读
 
-[← 上一章](../01-rabbitmq/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-activemq/README.md)
+[← 上一章](../01-rabbitmq/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-activemq/README.md)
 
 **验收目标**　能写生产者与消费者，解释分区内顺序，按每个分区分别提交已完成记录的下一位。
 
@@ -16,6 +16,8 @@
 </details>
 
 <a id="learn-d0502"></a><a id="learn-d0504"></a>
+
+**先读懂这一步**　[事件流](../../learn/event-stream.md)　·　[Apache Kafka](../../learn/kafka.md)
 
 <details>
 <summary>先修回顾与原始资料 · 事件流 / Apache Kafka</summary>
@@ -200,4 +202,4 @@ finally:
 
 ---
 
-[← 上一章](../01-rabbitmq/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-activemq/README.md)
+[← 上一章](../01-rabbitmq/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-activemq/README.md)
