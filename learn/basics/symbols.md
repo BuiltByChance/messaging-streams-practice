@@ -2,7 +2,7 @@
 
 [基础课](README.md)　·　[回到专题](../README.md)　·　[专题首页](../../README.md)
 
-按语言整理了 268 个常见写法。比如同一个等号，在 JavaScript 的 `count = 2` 中给变量一个值，在 SQL 的 `WHERE count = 2` 中判断两边是否相等。先认出代码框属于哪种语言，再查符号。表格中的短句用来说明写法，有些需要放回函数、网页或终端中才可运行。
+按语言整理了 270 个常见写法。比如同一个等号，在 JavaScript 的 `count = 2` 中给变量一个值，在 SQL 的 `WHERE count = 2` 中判断两边是否相等。先认出代码框属于哪种语言，再查符号。表格中的短句用来说明写法，有些需要放回函数、网页或终端中才可运行。
 
 [第一天会遇到的术语](#syntax-core)　·　[Python](#syntax-py)　·　[终端、Bash 与 PowerShell](#syntax-shell)　·　[URL 与 HTTP 报文](#syntax-net)　·　[SQL 查询与写入](#syntax-sql)　·　[JSON 数据](#syntax-json)　·　[配置文件与环境变量](#syntax-config)　·　[Java](#syntax-java)　·　[Spring 与 Web 请求](#syntax-spring)　·　[JavaScript](#syntax-js)
 
@@ -168,6 +168,7 @@
 | `字段名: 值` | HTTP 的头字段 | `Content-Type: application/json` | 说明这次携带的内容应按 JSON 解释。Accept 则用来表达希望收到的媒体类型。 |
 | `空行` | 在 HTTP/1.1 中标明头字段结束 | `Content-Length: 2` | 头字段之后还有一个空行，才可能开始正文。这里长度按字节计，两个英文字符和两个汉字通常不同。 |
 | `2xx / 4xx / 5xx` | 状态码的首位表示类别 | `HTTP/1.1 404 Not Found` | 2 开头表示成功，4 开头表示客户端错误类，5 开头表示服务端错误类。失败原因还要结合路径和响应正文查。 |
+| `ETag 与 If-None-Match` | 用服务给出的标签核对表示的版本 | `If-None-Match: "v1"` | 例如再读同一资源时带上原标签，若仍匹配，服务可能回 304 让客户端复用本地正文。更新时的 If-Match 则要求当前标签匹配指定条件。 |
 
 <a id="syntax-sql"></a>
 
@@ -223,7 +224,7 @@
 
 ## 配置文件与环境变量
 
-[从一段完整代码学起](config.md)　·　[参考文档](https://yaml.org/spec/1.2.2/)　·　[XML](https://www.w3.org/TR/xml/)　·　[NGINX](https://nginx.org/en/docs/beginners_guide.html)　·　[Dockerfile](https://docs.docker.com/reference/dockerfile/)　·　[Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/kubernetes-objects/)　·　[Spring Boot](https://docs.spring.io/spring-boot/reference/features/external-config.html)
+[从一段完整代码学起](config.md)　·　[参考文档](https://yaml.org/spec/1.2.2/)　·　[Terraform](https://developer.hashicorp.com/terraform/language/syntax/configuration)　·　[XML](https://www.w3.org/TR/xml/)　·　[NGINX](https://nginx.org/en/docs/beginners_guide.html)　·　[Dockerfile](https://docs.docker.com/reference/dockerfile/)　·　[Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/kubernetes-objects/)　·　[Spring Boot](https://docs.spring.io/spring-boot/reference/features/external-config.html)
 
 | 名字或写法 | 含义 | 看个例子 | 怎样读 |
 | --- | --- | --- | --- |
@@ -239,6 +240,7 @@
 | `{ } 与 ;` | NGINX 配置里的块与指令 | `location /books { proxy_pass http://127.0.0.1:8000; }` | 花括号限定这组配置的范围，分号结束转发指令。这一块要放在恰当的 server 中。 |
 | `FROM / COPY / CMD` | 镜像配方中的指令 | `CMD ["node", "app.js"]` | FROM 选基础镜像，COPY 复制文件。示例 CMD 给出容器启动时默认运行的程序和参数，启动时可以覆盖。 |
 | `apiVersion / kind / spec` | Kubernetes 资源的版本、种类和期望状态 | `kind: Deployment` | 这是一个部署对象的种类。名字放在 metadata，想运行多少份等目标写在 spec，控制器再尝试满足它。 |
+| `var. 与 &&` | Terraform 读取输入变量，并组合验证条件 | `var.copies >= 1 && var.copies <= 5` | 先读取输入的副本数，再要求两侧条件同时成立。若还要整数，可再比较 floor(var.copies) 与原值。 |
 
 <a id="syntax-java"></a>
 

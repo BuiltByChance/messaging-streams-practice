@@ -97,6 +97,25 @@ c.commit(offsets=progress)
 
 [Kafka 的主题与分区](https://kafka.apache.org/intro/)　·　[消费者配置](https://kafka.apache.org/44/configuration/consumer-configs/)　·　[kafka-python 消费接口](https://kafka-python.readthedocs.io/en/master/apidoc/KafkaConsumer.html)
 
+## 换个情况，自己判断
+
+Kafka 的 P0 已连续处理完位置 0、1、2，P1 只处理完位置 0。希望重启后从各自下一条继续，应该提交哪些位置？
+
+- **A**　P0 提交 2，P1 提交 0
+- **B**　给两个分区都提交总条数 4
+- **C**　P0 提交 3，P1 提交 1
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 进度按分区记录下次准备读取的位置。每条已连续完成的记录向前推进一步。
+
+**如果你选了 A**　这两个数是最后处理的记录位置。拿它们当恢复点会再次读取已经完成的记录。
+
+**如果你选了 B**　两个分区各有自己的位置序列，合计条数无法描述各自进度。
+
+</details>
+
 ---
 
 **继续动手**　[Kafka 按订单键分区，提交到哪里就从哪里接着读](../practice/02-kafka/README.md)　·　[独立完成一道变式](../practice/02-kafka/README.md#try-d0504)

@@ -21,7 +21,43 @@
 <script>document.querySelector('#go').onclick = () => document.querySelector('#title').textContent = '我点到了';</script>
 ```
 
-前两行说明这是现代 HTML 页面，文字按 UTF-8 读取。第三行放标题，第四行放按钮。第五行放 JavaScript，也就是让浏览器执行的动作。它的中文意思是「找到叫 go 的按钮，等它被点到，就把叫 title 的标题里的文字换掉」。`=>` 左边的 `()` 表示这个动作没用到传进来的参数，右边写动作。后面会拆开这些符号逐一练习。
+## 把前四行读成一张页面
+
+第一行让浏览器用现代 HTML 的规则理解页面，第二行告诉它用 UTF-8 读文字。HTML 是一套给网页内容做标记的写法。看第三行，用手指把它分成三段。
+
+| 原文 | 读法 |
+| --- | --- |
+| `<h1 id="title">` | 在这里开始一个一级标题。尖括号里的标记叫标签。id 是给它起名用的属性，等号后面用一对双引号括住名字 title |
+| `我的第一张页面` | 这是标题里给人看的文字 |
+| `</h1>` | 斜杠表示结束，h1 要与前面的名字对应 |
+
+现在自己读第四行。button 表示按钮，go 是程序用来找它的名字，「已经打开了」是人眼看到的文字。你可以给元素取别的名字，同一个页面里不要让两个元素有同一个 id。
+
+## 第五行从哪里断开读
+
+`<script>` 和 `</script>` 围住一段 JavaScript。它是让浏览器执行动作的语言。暂时用手挡住 `=>` 后面的部分。先看打开页面时发生的事。
+
+1. `document` 代表当前打开的这份网页文档。
+2. `.` 是一个英文点号。`document.querySelector` 表示使用文档提供的一种查找功能。能被调用来做事的一段程序叫函数。放在这样的对象上用的函数也叫方法。
+3. `('#go')` 表示现在就调用这个查找方法，把引号里的文字交给它。`#` 在这串查找条件里表示按 id 找，所以要找的是名叫 go 的按钮。对照第四行的 `id="go"`，这个名字本身没有井号。
+4. 在查找结果后面写 `.onclick` 就到了这个按钮登记点击动作的位置。第一个单独的 `=` 读作「把右面的东西放进左面指定的位置」。这种操作叫赋值。
+5. `() =>` 开头定义一个新函数，这里不用给它收到的信息取名，所以圆括号里是空的。紧挨在一起的 `=>` 是箭头，后面跟着这个函数将来要做的事。现在只是把函数交给按钮。**页面刚打开时，标题还没有改。**
+
+再松开手。点一下按钮，浏览器才调用刚才交给它的函数。这时执行下面这一小段。它已经在第五行里了，无需再加一遍。
+
+```js
+document.querySelector('#title').textContent = '我点到了';
+```
+
+这回查找的名字变成了 title，所以找到标题。`.textContent` 是标题存放文字的属性。第二个单独的 `=` 将右面的文字放进去，分号在这里结束这条语句。左右两端的单引号用来告诉程序这是一段文字，引号自己不会显示在页面上。
+
+| 你做什么 | 程序做什么 | 你看到的标题 |
+| --- | --- | --- |
+| 双击文件 | 找按钮，记住点击时要执行的函数 | 我的第一张页面 |
+| 点第一次 | 找标题，写入新文字 | 我点到了 |
+| 点第二次 | 再次写入同样的文字 | 我点到了 |
+
+第二次看不出变化，能不能证明函数只运行过一次？可以把上面第五行里的 `= '我点到了'` 换成 `+= '！'`。这里的 `+=` 会在原来的文字末尾再添上一段。保存、刷新、连续点击两次，标题后面出现两个感叹号。观察完恢复原写法。
 
 ## 分清正在看的三样东西
 
@@ -68,7 +104,7 @@ GitHub 上的一个仓库就是一组文件和这组文件的修改历史。网�
 
 </details>
 
-[GitHub 下载源码压缩包](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)　·　[VS Code 基础编辑](https://code.visualstudio.com/docs/editing/codebasics)　·　[HTML 文档结构](https://html.spec.whatwg.org/multipage/semantics.html)
+[GitHub 下载源码压缩包](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)　·　[VS Code 基础编辑](https://code.visualstudio.com/docs/editing/codebasics)　·　[HTML 文档结构](https://html.spec.whatwg.org/multipage/semantics.html)　·　[在文档里找元素](https://developer.mozilla.org/zh-CN/docs/Web/API/Document/querySelector)　·　[设置文字](https://developer.mozilla.org/zh-CN/docs/Web/API/Node/textContent)　·　[箭头函数](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/Arrow_functions)　·　[加法赋值](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Addition_assignment)
 
 ---
 

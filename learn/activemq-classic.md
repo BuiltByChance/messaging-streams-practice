@@ -79,6 +79,25 @@ finally 里停止内嵌代理。代理的消息 ID 识别本次消息，业务�
 
 [ActiveMQ Classic 发行包](https://activemq.apache.org/components/classic/download/)　·　[消息重投](https://activemq.apache.org/components/classic/documentation/message-redelivery-and-dlq-handling)　·　[Jakarta Messaging Session](https://jakarta.ee/specifications/messaging/3.1/apidocs/jakarta.messaging/jakarta/jms/Session.html)
 
+## 换个情况，自己判断
+
+ActiveMQ Classic 的事务会话已提交发送。第一次接收后执行 rollback，第二次收到同一条后执行 commit。怎样理解这两次动作？
+
+- **A**　第二次 commit 会自动再发布一条同内容的新消息
+- **B**　先撤销本轮消费使它可重新投递，再确认第二轮消费
+- **C**　第一次 rollback 会把之前已提交的发送一并抹掉
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 发送早已单独提交。消费侧回滚作用于当前事务中的接收，随后成功提交才完成这次消费。
+
+**如果你选了 A**　这轮操作中只有消费。提交会完成该事务已有的动作，没有额外指定一次发送。
+
+**如果你选了 C**　早先发送属于上一笔已经结束的事务，当前回滚不会穿回那一笔。
+
+</details>
+
 ---
 
 **继续动手**　[ActiveMQ Classic 让同一条 JMS 消息经历回滚与确认](../practice/03-activemq/README.md)　·　[独立完成一道变式](../practice/03-activemq/README.md#try-d0505)

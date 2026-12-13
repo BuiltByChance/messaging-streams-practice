@@ -64,6 +64,25 @@ for attempt in [1, 2]:
 
 [工作队列与手动确认](https://www.rabbitmq.com/tutorials/tutorial-two-python)　·　[发布者确认与消费者确认](https://www.rabbitmq.com/docs/confirms)
 
+## 换个情况，自己判断
+
+收银台已经成功把付款消息交给队列，记账程序暂时没有启动。能向商家确认到哪一步？
+
+- **A**　只确认了消息被接收
+- **B**　账本里已经出现同金额记录
+- **C**　没有消费者在线就一定无法接收任何消息
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 发布与消费在不同时间发生。队列能让工作等待，消息被接收与账本已更新需要不同的证据。
+
+**如果你选了 B**　记账程序还没运行，缺少业务写入成功的证据。
+
+**如果你选了 C**　本例队列可以保存待处理消息。消费者稍后再来取是采用队列的用途之一。
+
+</details>
+
 ---
 
 **继续动手**　[RabbitMQ 在记账之后、确认之前断开](../practice/01-rabbitmq/README.md)　·　[独立完成一道变式](../practice/01-rabbitmq/README.md#try-d0501)

@@ -83,6 +83,25 @@ if ((paid.equals(key) || cancel.equals(key)) && seen.add(key)) {
 
 [RocketMQ 消息过滤](https://rocketmq.apache.org/docs/featureBehavior/07messagefilter/)　·　[Push 消费者](https://rocketmq.apache.org/docs/4.x/consumer/02push/)　·　[消费重试](https://rocketmq.apache.org/docs/featureBehavior/10consumerretrypolicy/)
 
+## 换个情况，自己判断
+
+RocketMQ 的 OrderLab 中有 Paid 和 Cancelled 两种标签。记账只收 Paid，审计要收两种。哪种安排合适？
+
+- **A**　给所有消息都使用相同 Key，就能令两个程序只收到自己需要的类别
+- **B**　把两个程序放进同一个组，各自设置冲突的订阅条件
+- **C**　让记账和审计使用独立消费组，各自设定一致的组内订阅条件
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 两个用途各有自己的处理进度。同一主题能按标签筛选，不同组可表达不同需要。
+
+**如果你选了 A**　Key 有助于定位具体业务消息。这里用于区分类别和订阅的是 Tag。
+
+**如果你选了 B**　同组通常协作分摊一类任务，订阅应保持一致。这里要求两种用途能各自获得需要的记录。
+
+</details>
+
 ---
 
 **继续动手**　[RocketMQ 让记账组只收到 Paid 标签](../practice/04-rocketmq/README.md)　·　[独立完成一道变式](../practice/04-rocketmq/README.md#try-d0506)

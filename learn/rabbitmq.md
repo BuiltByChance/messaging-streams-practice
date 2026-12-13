@@ -98,6 +98,25 @@ ch.close()
 
 [发布确认与手动应答](https://www.rabbitmq.com/docs/confirms)　·　[队列声明与耐久性](https://www.rabbitmq.com/docs/queues)　·　[SQLite 冲突处理](https://sqlite.org/lang_upsert.html)
 
+## 换个情况，自己判断
+
+RabbitMQ 消费者已把 2300 分写入账本，发送手工确认前退出。同一条消息再次投递，怎样避免重复加款？
+
+- **A**　收到消息先确认，随后再试着写账本
+- **B**　按业务事件号判重，与入账一起提交
+- **C**　给每次投递重新生成一个从未用过的事件号
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 第二次处理能识别已经生效的那一笔。核对内容和持久结果后再确认，避免重复入账。
+
+**如果你选了 A**　若确认后程序先退出，队列可能不会再投递，反而会漏账。
+
+**如果你选了 C**　每次换号会使重复消息看起来像不同业务，判重无法生效。
+
+</details>
+
 ---
 
 **继续动手**　[RabbitMQ 在记账之后、确认之前断开](../practice/01-rabbitmq/README.md)　·　[独立完成一道变式](../practice/01-rabbitmq/README.md#try-d0503)
