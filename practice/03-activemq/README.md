@@ -6,6 +6,13 @@
 
 **实测**　ActiveMQ Classic 6.4.0、Java 21。真实内嵌 BrokerService 与 Jakarta Messaging 本地事务，验证消息 ID 和重投标志。未测试独立网络节点
 
+<details>
+<summary>本章文件 · 1 份</summary>
+
+- [Redeliver.java](Redeliver.java)
+
+</details>
+
 <a id="learn-d0505"></a>
 
 <details>
@@ -13,7 +20,7 @@
 
 **Apache ActiveMQ（Classic）**　ActiveMQ Classic 在 JMS 模型下提供队列和主题。队列把任务分配给竞争的消费者，主题让相互独立的订阅者各自收到感兴趣的消息。
 
-[activemq.apache.org](https://activemq.apache.org/components/classic/documentation/how-does-a-queue-compare-to-a-topic)
+[activemq.apache.org](https://activemq.apache.org/components/classic/documentation/how-does-a-queue-compare-to-a-topic)　·　[独立练习](#try-d0505)
 
 </details>
 
@@ -109,6 +116,25 @@ class Redeliver {
 发送事件 17 和 18 并提交。在同一消费事务内接收两次，第二条处理失败后回滚。收集下一轮两个业务 ID，检查两条是否都受到影响。若业务要求独立确认，缩小事务批次。不要让某条坏消息无限阻塞健康消息。对于必须跨重启保留的任务，再在独立环境配置持久化并实测恢复。
 
 [嵌入代理](https://activemq.apache.org/components/classic/documentation/how-do-i-embed-a-broker-inside-a-connection) · [重投策略](https://activemq.apache.org/components/classic/documentation/redelivery-policy) · [失败与死信队列](https://activemq.apache.org/components/classic/documentation/message-redelivery-and-dlq-handling)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-d0505"></a>
+
+### Apache ActiveMQ（Classic）
+
+ActiveMQ 的事务会话连续接收两条消息后回滚。第二次交付如何识别，什么时候队列才为空？
+
+<details>
+<summary>核对做法与结果</summary>
+
+把发送提交、接收回滚、重新接收并提交画成三段。比较 JMSMessageID 和重投标记。一次回滚覆盖该会话本轮未提交的消费，最后用有时限的 receive 确认没有剩余消息。
+
+[回看讲解](#learn-d0505)
+
+</details>
 
 ---
 

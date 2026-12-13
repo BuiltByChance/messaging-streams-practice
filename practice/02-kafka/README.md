@@ -6,6 +6,15 @@
 
 **实测**　Kafka 4.4.0 单节点 KRaft、Java 21、kafka-python 3.0.13。验证两个实际分区、同组续读、另一组回放和 seek
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [replay.py](replay.py)
+- [requirements.txt](requirements.txt)
+- [server.properties](server.properties)
+
+</details>
+
 <a id="learn-d0502"></a><a id="learn-d0504"></a>
 
 <details>
@@ -13,11 +22,11 @@
 
 **事件流（Event Streaming）**　事件记录已经发生的事实。以 Kafka 为例，事件按主题分区追加保存，读者可以各自维护读取位置，并在保留范围内重读。
 
-[kafka.apache.org · 1](https://kafka.apache.org/intro/)　·　[kafka.apache.org · 2](https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+[kafka.apache.org · 1](https://kafka.apache.org/intro/)　·　[kafka.apache.org · 2](https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)　·　[独立练习](#try-d0502)
 
 **Apache Kafka**　Kafka 将主题划成多个分区，分区内记录有顺序和偏移量。普通消费者组把分区分配给组内成员，各组可以单独提交读取进度。
 
-[kafka.apache.org · 1](https://kafka.apache.org/intro/)　·　[kafka.apache.org · 2](https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+[kafka.apache.org · 1](https://kafka.apache.org/intro/)　·　[kafka.apache.org · 2](https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)　·　[独立练习](#try-d0504)
 
 </details>
 
@@ -154,6 +163,40 @@ finally:
 把第一个 `commit(offsets=progress)` 改成无参 commit，再观察同组续读。付款将被跳过，原来的断言应失败。完全不提交则新读者能再读到已处理记录。恢复源代码，再在 A 的付款后追加一条完成事件。若付款还没处理完，即使完成事件先返回也不能越过这个缺口提交。重启应读到两条 A 记录。业务写入和位点提交跨系统，重复处理仍要有幂等控制。
 
 [事件、分区和消费者组](https://kafka.apache.org/intro) · [消费者配置](https://kafka.apache.org/44/configuration/consumer-configs/) · [Python 消费接口](https://kafka-python.readthedocs.io/en/master/apidoc/KafkaConsumer.html) · [Python 发送接口](https://kafka-python.readthedocs.io/en/master/apidoc/KafkaProducer.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-d0502"></a>
+
+### 事件流（Event Streaming）
+
+让计费和统计分别读取同一批事件。计费已完成，统计要从头回算，如何避免互相改进度？
+
+<details>
+<summary>核对做法与结果</summary>
+
+保持独立消费组或独立读进度。在保留期内从起始位置或指定位置重新消费，验证只推进统计方。业务写入仍需处理重复，跨分区不能仅凭 offset 比较全局先后。
+
+[回看讲解](#learn-d0502)
+
+</details>
+
+<a id="try-d0504"></a>
+
+### Apache Kafka
+
+两个 Kafka 分区收到 A 创建、D 创建、A 支付。支付尚未处理，重启前各提交哪一位？
+
+<details>
+<summary>核对做法与结果</summary>
+
+先根据实际分区输出标注 offset。每个分区提交已连续处理记录的下一位。样本两边都提交 1，同组重开应只读到 A 支付。把整次 poll 的末尾全提交会跳过未处理部分。
+
+[回看讲解](#learn-d0504)
+
+</details>
 
 ---
 

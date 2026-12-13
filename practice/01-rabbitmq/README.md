@@ -6,6 +6,15 @@
 
 **实测**　RabbitMQ 3.12.1、Pika 1.5.1、SQLite。实际关闭未确认的通道，观察重投并验证金额只增加一次
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [delivery.py](delivery.py)
+- [rabbitmq.conf](rabbitmq.conf)
+- [requirements.txt](requirements.txt)
+
+</details>
+
 <a id="learn-d0501"></a><a id="learn-d0503"></a>
 
 <details>
@@ -13,11 +22,11 @@
 
 **消息队列（Message Queue）**　生产者把任务交给队列，消费者按处理能力领取任务。多个消费者竞争同一队列时，一次投递通常由其中一个处理，从而让任务并行执行。
 
-[rabbitmq.com](https://www.rabbitmq.com/tutorials/tutorial-two-python)
+[rabbitmq.com](https://www.rabbitmq.com/tutorials/tutorial-two-python)　·　[独立练习](#try-d0501)
 
 **RabbitMQ**　RabbitMQ 将发布方确认与消费方确认分开。前者报告代理对发布的处理，后者告诉代理一条投递已由消费者处理，可以结束跟踪。
 
-[rabbitmq.com](https://www.rabbitmq.com/docs/confirms)
+[rabbitmq.com](https://www.rabbitmq.com/docs/confirms)　·　[独立练习](#try-d0503)
 
 </details>
 
@@ -135,6 +144,40 @@ finally:
 **改写题**　给同一事件再发一份新消息，使用相同业务 ID。两份首次到达时 redelivered 都可能为 False，最终金额仍应为 2300。换成订单 18、独立 ID、金额 900，再核对金额 3200、去重表两行。若第二条也被吞掉，先检查去重键是否误用了状态名 Paid。
 
 [工作队列](https://www.rabbitmq.com/tutorials/tutorial-two-python) · [两类确认](https://www.rabbitmq.com/docs/confirms) · [消费者](https://www.rabbitmq.com/docs/consumers) · [Pika 阻塞接口](https://pika.readthedocs.io/en/stable/modules/adapters/blocking.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-d0501"></a>
+
+### 消息队列（Message Queue）
+
+一条 2300 分的入账消息在消费者写账成功、确认前中断。再次投递时怎样确保余额不重复增加？
+
+<details>
+<summary>核对做法与结果</summary>
+
+用稳定事件标识作为唯一键，去重记录和写账放在同一事务中，提交成功后才确认。正常与重复各处理一次，最终金额仍为 2300，不能单靠内存里已见过的集合。
+
+[回看讲解](#learn-d0501)
+
+</details>
+
+<a id="try-d0503"></a>
+
+### RabbitMQ
+
+在 RabbitMQ 里分别指出发布确认、不可路由返回和消费者确认发生在哪里，故意漏掉一次消费确认。
+
+<details>
+<summary>核对做法与结果</summary>
+
+发布方开启确认并关注 mandatory 下路由失败。消费端第一次写入后不确认便关闭相应通道，第二次读取应看见重投提示。去重结果为 0，最后确认并验证队列为空。
+
+[回看讲解](#learn-d0503)
+
+</details>
 
 ---
 

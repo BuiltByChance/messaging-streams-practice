@@ -6,6 +6,14 @@
 
 **实测**　RocketMQ 5.5.1 NameServer 与 Broker 进程、同一发行包的 Java Remoting 客户端、JDK 17。建 Topic，发送两种 Tag，验证订阅
 
+<details>
+<summary>本章文件 · 2 份</summary>
+
+- [broker.conf](broker.conf)
+- [Tagged.java](Tagged.java)
+
+</details>
+
 <a id="learn-d0506"></a>
 
 <details>
@@ -13,7 +21,7 @@
 
 **Apache RocketMQ**　RocketMQ 的顺序消息通过消息组划定先进先出的范围。生产端要保证同一生产者按顺序发送，消费端也要按序处理，才能保留业务顺序。
 
-[rocketmq.apache.org](https://rocketmq.apache.org/docs/featureBehavior/03fifomessage/)
+[rocketmq.apache.org](https://rocketmq.apache.org/docs/featureBehavior/03fifomessage/)　·　[独立练习](#try-d0506)
 
 </details>
 
@@ -138,6 +146,25 @@ class Tagged {
 将表达式改为 `Paid || Cancelled`。把等待条件改成收到**两个不同的业务键**，更新集合断言。用 `if (seen.add(key))` 再计数，避免收到两次同一个键就误判为成功。再尝试把两个订阅逻辑放到两个不同的消费组，各自核对收到的键。
 
 [本地运行](https://rocketmq.apache.org/docs/quickStart/01quickstart/) · [管理工具](https://rocketmq.apache.org/docs/deploymentOperations/02admintool/) · [发送客户端](https://rocketmq.apache.org/docs/4.x/producer/02message1/) · [Push 消费者](https://rocketmq.apache.org/docs/4.x/consumer/02push/) · [消息过滤](https://rocketmq.apache.org/docs/featureBehavior/07messagefilter/) · [消费重试](https://rocketmq.apache.org/docs/featureBehavior/10consumerretrypolicy/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-d0506"></a>
+
+### Apache RocketMQ
+
+让 RocketMQ 另一个消费组同时订阅 Paid 和 Cancelled，保持原组只看 Paid。
+
+<details>
+<summary>核对做法与结果</summary>
+
+先确认 Topic 路由与两个组的订阅，再在两组都准备好后发送新事件。原组只处理支付，另一组两类都能收到。用 Key 关联业务记录，发送回执不能证明消费完成。
+
+[回看讲解](#learn-d0506)
+
+</details>
 
 ---
 
